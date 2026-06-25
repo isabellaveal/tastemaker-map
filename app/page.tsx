@@ -724,7 +724,7 @@ function TMForm({ initial, onSave, onClose, saving }: {
     followers: '', followers_num: 0, why_matters: '', artists: '', email: '', notes: '', last_updated: ''
   })
   const set = (k: keyof Tastemaker, v: string) => setForm(f => ({ ...f, [k]: v }))
-  const types = [...new Set(SEED_TASTEMAKERS.map((x: any) => x.type))].filter(Boolean).sort()
+  const types: string[] = Array.from(new Set(SEED_TASTEMAKERS.map((x: any) => x.type as string))).filter(Boolean).sort()
 
   return (
     <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-5" onClick={e => { if (e.target === e.currentTarget) onClose() }}>
