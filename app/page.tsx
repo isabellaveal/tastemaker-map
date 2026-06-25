@@ -192,7 +192,7 @@ export default function Home() {
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'tastemakers.csv'; a.click()
   }
 
-  const types = [...new Set(tastemakers.map(t => t.type).filter(Boolean))].sort()
+  const types = Array.from(new Set(tastemakers.map(t => t.type).filter(Boolean))).sort()
 
   // ── Grouped for table ────────────────────────────────────────────────────────
   const grouped: Record<string, Tastemaker[]> = {}
